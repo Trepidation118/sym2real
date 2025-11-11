@@ -1,0 +1,7 @@
+# default params for crazyflie
+wind_x: 0
+wind_y: 0
+wind_z: 0
+mass: 0.027
+com_x: 0.000
+com_y: 0.000

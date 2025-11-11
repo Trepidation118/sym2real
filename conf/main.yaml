@@ -1,0 +1,21 @@
+defaults:
+  - algorithm: pets 
+  - dynamics_model: residual_mlp # gaussian_mlp_ensemble
+  - overrides: pets_crazyflie
+  - controller: mppi
+  - env_params: crazyflie
+  - _self_
+
+seed: 1
+device: "cuda"
+log_frequency_agent: 1000
+save_video: false
+debug_mode: false
+sr_maxsize: ${overrides.sr_maxsize}
+
+root_dir: "exp_results/base_exps/"
+hydra:
+  run:
+    dir: ${root_dir}/${overrides.env}/env_params_${clean_env_params:${env_params}}/seed_${seed}/${get_dynamics_model_dir:${hydra:runtime.choices.dynamics_model},${dynamics_model}}/${now:%Y.%m.%d:%H%M%S}
+  sweep:
+    dir: ${root_dir}/${overrides.env}/env_params_${clean_env_params:${env_params}}/seed_${seed}/${get_dynamics_model_dir:${hydra:runtime.choices.dynamics_model},${dynamics_model}}/${now:%Y.%m.%d:%H%M%S}

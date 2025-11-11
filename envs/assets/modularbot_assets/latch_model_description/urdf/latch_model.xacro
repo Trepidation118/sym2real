@@ -1,0 +1,356 @@
+<?xml version="1.0" ?>
+<robot name="latch_model" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find latch_model_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find latch_model_description)/urdf/latch_model.trans" />
+<xacro:include filename="$(find latch_model_description)/urdf/latch_model.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.03568270087516019 -0.016970805960150617 0.025059065336913565" rpy="0 0 0"/>
+    <mass value="0.8828386326638156"/>
+    <inertia ixx="0.001618" iyy="0.00134" izz="0.001818" ixy="1.7e-05" iyz="2.3e-05" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="LX16A_Servo_Simple_v3_2">
+  <inertial>
+    <origin xyz="0.017457871557031067 -0.009999513944901221 0.015509860120937677" rpy="0 0 0"/>
+    <mass value="0.28399883860057246"/>
+    <inertia ixx="6e-05" iyy="7.2e-05" izz="4e-05" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.078121 0.009645 -0.011607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LX16A_Servo_Simple_v3_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.078121 0.009645 -0.011607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LX16A_Servo_Simple_v3_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="LX16A_Servo_Simple_v3__1__2">
+  <inertial>
+    <origin xyz="-0.017458184708268876 0.010000486055097648 0.015509860120937715" rpy="0 0 0"/>
+    <mass value="0.28399883860057246"/>
+    <inertia ixx="6e-05" iyy="7.2e-05" izz="4e-05" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.007879 0.029645 -0.011607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LX16A_Servo_Simple_v3__1__2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.007879 0.029645 -0.011607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LX16A_Servo_Simple_v3__1__2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="ElectronicSleeve_v1_2">
+  <inertial>
+    <origin xyz="-0.04225353380691403 -0.006490514830323799 0.032317763887353204" rpy="0 0 0"/>
+    <mass value="0.20516973941698263"/>
+    <inertia ixx="0.000151" iyy="0.000252" izz="0.000168" ixy="-1.9e-05" iyz="-2.4e-05" ixz="-2.7e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.007879 0.034145 0.002393" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/ElectronicSleeve_v1_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.007879 0.034145 0.002393" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/ElectronicSleeve_v1_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="MainBodyLid_Vicon_v6_2">
+  <inertial>
+    <origin xyz="0.042171843424380545 -0.05017151394503651 -0.00043396838913060953" rpy="0 0 0"/>
+    <mass value="0.3503696064202373"/>
+    <inertia ixx="0.000309" iyy="0.000221" izz="0.000529" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.077293 -0.030527 -0.082607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/MainBodyLid_Vicon_v6_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.077293 -0.030527 -0.082607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/MainBodyLid_Vicon_v6_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="MetalWheel_v3_2">
+  <inertial>
+    <origin xyz="0.007024727756733738 4.860550982740963e-07 4.1870758031581357e-07" rpy="0 0 0"/>
+    <mass value="0.4916075314145994"/>
+    <inertia ixx="0.000589" iyy="0.000299" izz="0.000299" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.009879 0.019645 -0.040607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/MetalWheel_v3_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.009879 0.019645 -0.040607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/MetalWheel_v3_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="MetalWheel_v3__1__2">
+  <inertial>
+    <origin xyz="-0.007025040907971528 4.860550980242961e-07 4.1870758035050804e-07" rpy="0 0 0"/>
+    <mass value="0.4916075314145994"/>
+    <inertia ixx="0.000589" iyy="0.000299" izz="0.000299" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.080121 0.019645 -0.040607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/MetalWheel_v3__1__2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.080121 0.019645 -0.040607" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/MetalWheel_v3__1__2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Ball_Transfer_Unit_v4_2">
+  <inertial>
+    <origin xyz="-1.565756190674561e-07 4.860555168637384e-07 0.0012204134182038297" rpy="0 0 0"/>
+    <mass value="0.009480333623456249"/>
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.035121 -0.005355 0.004393" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/Ball_Transfer_Unit_v4_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.035121 -0.005355 0.004393" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/Ball_Transfer_Unit_v4_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Ball_Transfer_Unit_v4__1__2">
+  <inertial>
+    <origin xyz="-1.5657561921317287e-07 4.860555171612435e-07 0.001220413418203825" rpy="0 0 0"/>
+    <mass value="0.009480333623456249"/>
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.035121 0.042645 0.004393" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/Ball_Transfer_Unit_v4__1__2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.035121 0.042645 0.004393" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/Ball_Transfer_Unit_v4__1__2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="LatchMount_v36_2">
+  <inertial>
+    <origin xyz="-0.023587455683693144 -0.009588292564468515 -0.003846647666145217" rpy="0 0 0"/>
+    <mass value="0.13745649221738906"/>
+    <inertia ixx="3.9e-05" iyy="6e-05" izz="4.8e-05" ixy="-3e-06" iyz="-5e-06" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.017346 -0.027605 -0.040058" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LatchMount_v36_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.017346 -0.027605 -0.040058" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LatchMount_v36_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="LatchHookFree_2">
+  <inertial>
+    <origin xyz="-0.00882087832210205 0.007369720816320709 -0.027392300044761925" rpy="0 0 0"/>
+    <mass value="0.08117654691378676"/>
+    <inertia ixx="6.2e-05" iyy="6e-05" izz="1.6e-05" ixy="-0.0" iyz="-1e-06" ixz="1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.044421 -0.013305 -0.059558" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LatchHookFree_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.044421 -0.013305 -0.059558" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LatchHookFree_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Servo_MS62_2">
+  <inertial>
+    <origin xyz="-0.02390019635407993 -0.00499951394617227 -0.006432562672029962" rpy="0 0 0"/>
+    <mass value="0.25922773525770704"/>
+    <inertia ixx="4.3e-05" iyy="7.2e-05" izz="4.6e-05" ixy="-0.0" iyz="0.0" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.009871 -0.018305 -0.040058" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/Servo_MS62_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.009871 -0.018305 -0.040058" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/Servo_MS62_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="LatchHookMotor_2">
+  <inertial>
+    <origin xyz="0.008984738132172492 0.007506381516633423 -0.02753679645269911" rpy="0 0 0"/>
+    <mass value="0.08096634824458357"/>
+    <inertia ixx="6.2e-05" iyy="6e-05" izz="1.6e-05" ixy="0.0" iyz="-1e-06" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.023971 -0.013305 -0.059083" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LatchHookMotor_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.023971 -0.013305 -0.059083" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find latch_model_description)/meshes/LatchHookMotor_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Rigid 2" type="fixed">
+  <origin xyz="-0.078121 -0.009645 0.011607" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="LX16A_Servo_Simple_v3_2"/>
+</joint>
+
+<joint name="Rigid 3" type="fixed">
+  <origin xyz="0.007879 -0.029645 0.011607" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="LX16A_Servo_Simple_v3__1__2"/>
+</joint>
+
+<joint name="Rigid 4" type="fixed">
+  <origin xyz="0.007879 -0.034145 -0.002393" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="ElectronicSleeve_v1_2"/>
+</joint>
+
+<joint name="Rigid 5" type="fixed">
+  <origin xyz="-0.077293 0.030527 0.082607" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="MainBodyLid_Vicon_v6_2"/>
+</joint>
+
+<joint name="Revolute 7" type="continuous">
+  <origin xyz="0.009879 -0.019645 0.040607" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="MetalWheel_v3_2"/>
+  <axis xyz="-1.0 -0.0 0.0"/>
+</joint>
+
+<joint name="Revolute 8" type="continuous">
+  <origin xyz="-0.080121 -0.019645 0.040607" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="MetalWheel_v3__1__2"/>
+  <axis xyz="1.0 0.0 -0.0"/>
+</joint>
+
+<joint name="Rigid 9" type="fixed">
+  <origin xyz="-0.035121 0.005355 -0.004393" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Ball_Transfer_Unit_v4_2"/>
+</joint>
+
+<joint name="Rigid 10" type="fixed">
+  <origin xyz="-0.035121 -0.042645 -0.004393" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Ball_Transfer_Unit_v4__1__2"/>
+</joint>
+
+<joint name="Rigid 11" type="fixed">
+  <origin xyz="-0.017346 0.027605 0.040058" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="LatchMount_v36_2"/>
+</joint>
+
+<joint name="Revolute 13" type="continuous">
+  <origin xyz="-0.027075 -0.0143 0.0195" rpy="0 0 0"/>
+  <parent link="LatchMount_v36_2"/>
+  <child link="LatchHookFree_2"/>
+  <axis xyz="-0.0 -0.0 -1.0"/>
+</joint>
+
+<joint name="Rigid 14" type="fixed">
+  <origin xyz="-0.009871 0.018305 0.040058" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Servo_MS62_2"/>
+</joint>
+
+<joint name="Revolute 15" type="continuous">
+  <origin xyz="-0.0141 -0.005 0.019025" rpy="0 0 0"/>
+  <parent link="Servo_MS62_2"/>
+  <child link="LatchHookMotor_2"/>
+  <axis xyz="-0.0 -0.0 -1.0"/>
+</joint>
+
+</robot>

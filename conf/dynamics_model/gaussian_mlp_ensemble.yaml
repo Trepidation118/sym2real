@@ -1,0 +1,11 @@
+_target_: sym2real.dynamics_model.GaussianMLP
+
+num_layers: 4 # 4
+in_size: ???
+out_size: ???
+ensemble_size: 4 # 7
+hid_size: 200 # 200
+deterministic: False
+# propagation_method: expectation
+seed: ${seed}
+action_type: "attitude_rate"

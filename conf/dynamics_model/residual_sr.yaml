@@ -1,0 +1,21 @@
+_target_: sym2real.dynamics_model.Residual
+# model_a: "/home/generalroboticslab/Desktop/sym2real/conf/dynamics_model/gaussian_mlp_ensemble.yaml"
+model_a: "symbolic_regression"
+# model_a_path: "/home/generalroboticslab/Desktop/sym2real/exp_results/timplmn/MushrCar-v0/from_scratch/env_params={'package': '_group_', 'mass': 0.027}/pets/seed=1/sym2real.dynamics_model.SymbolicPysr/2025.03.23:172546"
+# model_a_path: "/home/generalroboticslab/Desktop/sym2real/exp_results/t/CF2HoverMujocoEnvPWM-v0/from_scratch/env_params={'package': '_group_', 'wind_x': 0, 'wind_y': 0, 'wind_z': 0, 'mass': 0.027}/seed=1/pets_sym_only/2025.03.17:135110"
+# model_a_path: "/home/generalroboticslab/Desktop/sym2real/exp_results/servertest/MushrCar-v0/circle/env_params={'mass': 0.027}/seed=1/sym2real.dynamics_model.SymbolicPysr/2025.04.16:150031"
+# model_a_path: "/home/generalroboticslab/Desktop/sym2real/exp_results/servertest/CF2HoverMujocoEnvThrustTorque-v0/circle/env_params={'wind_x': 0, 'wind_y': 0, 'wind_z': 0, 'mass': 0.027}/seed=1/sym2real.dynamics_model.SymbolicPysr/2025.04.16:024120"
+# model_a_path: "/home/generalroboticslab/Desktop/sym2real/exp_results/servertest/MushrCar-v0/circle/env_params={'mass': 0.027}/seed=2/sym2real.dynamics_model.SymbolicPysr/2025.04.19:003909"
+model_a_path: "/home/el183/sym2real/__old_results/paper_exp_results/01_scratch/CF2HoverMujocoEnvAttitudeRate-v0/hover/env_params={'wind_x': 0, 'wind_y': 0, 'wind_z': 0, 'mass': 0.027, 'com_x': 0.001}/seed=0/sym2real.dynamics_model.SymbolicPysr/2025.06.20:005207"
+model_b:
+  _target_: sym2real.dynamics_model.SymbolicPysr
+  ensemble_size: 1
+  in_size: ${..in_size}
+  out_size: ${..out_size}
+  model_type: "sym_only"
+  action_type: "attitude_rate"
+  sr_maxsize: ${..sr_maxsize}
+in_size: ???
+out_size: ???
+seed: ${seed}
+sr_maxsize: ${sr_maxsize}

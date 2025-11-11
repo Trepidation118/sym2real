@@ -1,0 +1,4 @@
+_target_: sym2real.controllers.mpc.MPPIController
+num_samples: 1024
+seed: ${seed}
+lam: 0.05

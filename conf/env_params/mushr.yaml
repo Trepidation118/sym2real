@@ -1,0 +1,3 @@
+mass: 0.027
+wheel_friction: 2.0  # First friction coefficient for wheels
+floor_friction: 0.5  # First friction coefficient for floor

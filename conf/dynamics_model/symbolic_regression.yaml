@@ -1,0 +1,8 @@
+_target_: sym2real.dynamics_model.SymbolicPysr
+in_size: ???
+out_size: ???
+ensemble_size: 1
+model_type: "sym_only"
+action_type: "attitude_rate"
+seed: ${seed}
+sr_maxsize: ${sr_maxsize}

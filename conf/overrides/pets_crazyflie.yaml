@@ -1,0 +1,29 @@
+# @package _group_
+
+env: "CF2HoverMujocoEnvAttitudeRate-v0"
+trial_length: 400
+model_update_freq: 400
+num_trials: 20
+num_steps: 6000
+model_batch_size: 256
+validation_ratio: 0.2
+patience: 35
+model_lr: 1e-4
+model_wd: 5e-5
+initial_exploration_steps: 400
+reference_type: "hover" # "circle" or "lemniscate"
+hover_position: [0.0, 0.0, 1.0]
+rollout_horizon_in_sec: 0.8
+lam: 0.035  # Drone-specific lambda
+
+# Reset position ranges for training
+reset_x_range: [-0.3, 0.3]
+reset_y_range: [-0.3, 0.3]  
+reset_z_range: [0.2, 1.4]
+
+# Reset orientation ranges for training (in degrees)
+reset_roll_range: [-30.0, 30.0]   # degrees
+reset_pitch_range: [-30.0, 30.0]  # degrees  
+reset_yaw_range: [-30.0, 30.0]    # degrees
+
+sr_maxsize: 35  # For symbolic regression

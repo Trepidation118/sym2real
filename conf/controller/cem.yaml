@@ -1,0 +1,5 @@
+_target_: sym2real.controllers.mpc.CEMController
+num_samples: 1024
+seed: ${seed}
+alpha: 0.01
+params: null

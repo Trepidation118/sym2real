@@ -1,0 +1,160 @@
+<mujoco model="{NAME}_model">
+  <default>
+    <default class="{NAME}_robot">
+      <default class="{NAME}_motor">
+        <joint />
+        <motor gear="5" ctrllimited="true" ctrlrange="-1 1" />
+      </default>
+      <default class="{NAME}_body_geom">
+        <geom material="{NAME}_silver" condim="3" contype="1" conaffinity="45" group="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 1" friction="1 0.01 0.01" />
+      </default>
+      <default class="{NAME}_arm_geom">
+        <geom material="{NAME}_silver" condim="3" contype="2" conaffinity="2" group="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 1" friction="1 0.01 0.01" />
+      </default>
+      <default class="{NAME}_wheel_geom">
+        <geom material="{NAME}_silver" condim="3" contype="4" conaffinity="45" group="2" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 1" friction="1.5 0.002 0.0001" />
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="{NAME}_grid_tex" type="2d" builtin="checker" width="512" height="512" rgb1="0.9 0.9 0.9" rgb2="0.7 0.7 0.7"/>
+    <material name="{NAME}_grid_mat" texture="{NAME}_grid_tex" texrepeat="20 20" texuniform="true"/>
+    <material name="{NAME}_silver" rgba="0.700 0.700 0.700 1.000" />
+    <material name="{NAME}_default_material" rgba="0.7 0.7 0.7 1" />
+    <material name="{NAME}_collision_material" rgba="0.0 0.4 0.8 0.2" />
+    <mesh name="{NAME}_base_link.stl" file="../gripper_model_description/meshes/base_link.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_LX16A_Servo_Simple_v3_1.stl" file="../gripper_model_description/meshes/LX16A_Servo_Simple_v3_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_MetalWheel_v3__1__1.stl" file="../gripper_model_description/meshes/MetalWheel_v3__1__1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_LX16A_Servo_Simple_v3__1__1.stl" file="../gripper_model_description/meshes/LX16A_Servo_Simple_v3__1__1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_MetalWheel_v3_1.stl" file="../gripper_model_description/meshes/MetalWheel_v3_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_Servo_HTS-20L_v3_1.stl" file="../gripper_model_description/meshes/Servo_HTS-20L_v3_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_ServoArmHorn_25T_v2_1.stl" file="../gripper_model_description/meshes/ServoArmHorn_25T_v2_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_GripperMount_copy_v2_1.stl" file="../gripper_model_description/meshes/GripperMount_copy_v2_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_Servo_HTS-20L_v3__1__1.stl" file="../gripper_model_description/meshes/Servo_HTS-20L_v3__1__1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_ServoArmHorn_25T_v2__1__1.stl" file="../gripper_model_description/meshes/ServoArmHorn_25T_v2__1__1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_ServoGripperArm_copy_v4_2.stl" file="../gripper_model_description/meshes/ServoGripperArm_copy_v4_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_flipped-ServoGripperArm_v13_1.stl" file="../gripper_model_description/meshes/flipped-ServoGripperArm_v13_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_ElectronicSleeve_v1_1.stl" file="../gripper_model_description/meshes/ElectronicSleeve_v1_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_MainBodyLid_Vicon_v6_1.stl" file="../gripper_model_description/meshes/MainBodyLid_Vicon_v6_1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="{NAME}_Ball_Transfer_Unit_Large_v1_1.stl" file="../gripper_model_description/meshes/Ball_Transfer_Unit_Large_v1_1.stl" scale="0.001 0.001 0.001" />
+  </asset>
+
+  <compiler angle="radian" />
+
+  <option gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <body name="{NAME}_base_link" pos="{POS}" quat="{QUAT}" childclass="{NAME}_robot">
+      <freejoint name="{NAME}_floating_base" />
+      <geom name="{NAME}_base_link" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_base_link.stl" class="{NAME}_body_geom" />
+      <site name="{NAME}_back_site" pos="-0.00423 -0.05545 0.055112" quat="0.7071067811865475 0 0 0.7071067811865476" />
+      <body name="{NAME}_LX16A_Servo_Simple_v3_1" pos="-0.04723 -0.01245 0.024862" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="0.01745778449240989 0.010000118979694767 0.015509212523815628" quat="1.0 0.0 0.0 0.0" mass="0.038348887760077305" diaginertia="8e-06 1e-05 5e-06" />
+        <geom name="{NAME}_LX16A_Servo_Simple_v3_1" pos="0.04723 0.01245 -0.024862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_LX16A_Servo_Simple_v3_1.stl" class="{NAME}_body_geom" />
+        <body name="{NAME}_MetalWheel_v3__1__1" pos="-0.002 0.01 0.029" quat="1.0 0.0 0.0 0.0">
+          <joint name="{NAME}_LeftWheel" type="hinge" class="{NAME}_robot" axis="-1.0 0.0 0.0" damping="1.0" />
+          <inertial pos="-0.0070251279725927415 1.1897969404237735e-07 -2.2888954163274855e-07" quat="1.0 0.0 0.0 0.0" mass="0.0713926860907826" diaginertia="8.5e-05 4.3e-05 4.3e-05" />
+          <geom name="{NAME}_MetalWheel_v3__1__1" pos="0.04923 0.00245 -0.053862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_MetalWheel_v3__1__1.stl" class="{NAME}_wheel_geom" />
+          <site name="{NAME}_left_wheel_site" pos="-0.009 0.0 0.0" quat="0.7071067811865475 0 0 0.7071067811865476" />
+
+        </body>
+      </body>
+      <body name="{NAME}_LX16A_Servo_Simple_v3__1__1" pos="0.03877 -0.01245 0.024862" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-0.017458271772889847 0.010000118979693554 0.015509212523815614" quat="1.0 0.0 0.0 0.0" mass="0.038348887760077305" diaginertia="8e-06 1e-05 5e-06" />
+        <geom name="{NAME}_LX16A_Servo_Simple_v3__1__1" pos="-0.03877 0.01245 -0.024862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_LX16A_Servo_Simple_v3__1__1.stl" class="{NAME}_body_geom" />
+        <body name="{NAME}_MetalWheel_v3_1" pos="0.002 0.01 0.029" quat="1.0 0.0 0.0 0.0">
+          <joint name="{NAME}_RightWheel" type="hinge" class="{NAME}_robot" axis="1.0 0.0 0.0" damping="1.0" />
+          <inertial pos="0.007024640692112741 1.1897969408704648e-07 -2.2888954166050413e-07" quat="1.0 0.0 0.0 0.0" mass="0.0713926860907826" diaginertia="8.5e-05 4.3e-05 4.3e-05" />
+          <geom name="{NAME}_MetalWheel_v3_1" pos="-0.04077 0.00245 -0.053862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_MetalWheel_v3_1.stl" class="{NAME}_wheel_geom" />
+          <site name="{NAME}_right_wheel_site" pos="0.009 0.0 0.0" quat="0.7071067811865475 0 0 0.7071067811865476" />
+
+        </body>
+      </body>
+      <body name="{NAME}_Servo_HTS-20L_v3_1" pos="0.00077 0.034625 0.087962" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-0.005000243638969959 -0.006408179317067653 -0.024310308172065198" quat="1.0 0.0 0.0 0.0" mass="0.035040180765753756" diaginertia="1e-05 6e-06 6e-06" />
+        <geom name="{NAME}_Servo_HTS-20L_v3_1" pos="-0.00077 -0.034625 -0.087962" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_Servo_HTS-20L_v3_1.stl" class="{NAME}_body_geom" />
+        <body name="{NAME}_ServoArmHorn_25T_v2_1" pos="-0.005 0.019025 -0.0341" quat="1.0 0.0 0.0 0.0">
+          <joint name="{NAME}_FrontServo" type="hinge" class="{NAME}_robot" axis="-0.0 1.0 -0.0" damping="2.0" />
+          <inertial pos="3.261070884247666e-05 2.2899417592356364e-06 -0.007605899000748831" quat="1.0 0.0 0.0 0.0" mass="0.0030362815111990658" diaginertia="0.0 0.0 0.0" />
+          <geom name="{NAME}_ServoArmHorn_25T_v2_1" pos="0.00423 -0.05365 -0.053862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_ServoArmHorn_25T_v2_1.stl" class="{NAME}_body_geom" />
+          <body name="{NAME}_GripperMount_copy_v2_1" pos="0.000168 0.0026 -0.02" quat="1.0 0.0 0.0 0.0">
+            <inertial pos="-0.00024285597999972475 0.014438183169079709 0.0221387807397986" quat="1.0 0.0 0.0 0.0" mass="0.02720817094331286" diaginertia="8e-06 1.3e-05 1.2e-05" />
+            <geom name="{NAME}_GripperMount_copy_v2_1" pos="0.004062 -0.05625 -0.033862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_GripperMount_copy_v2_1.stl" class="{NAME}_body_geom" />
+            <body name="{NAME}_Servo_HTS-20L_v3__1__1" pos="0.028035 0.02005 0.025687" quat="1.0 0.0 0.0 0.0">
+              <inertial pos="-0.023835244347429153 -0.004999881021575545 -0.006609234712638634" quat="1.0 0.0 0.0 0.0" mass="0.035040180765753756" diaginertia="6e-06 1e-05 6e-06" />
+              <geom name="{NAME}_Servo_HTS-20L_v3__1__1" pos="-0.023973 -0.0763 -0.059549" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_Servo_HTS-20L_v3__1__1.stl" class="{NAME}_body_geom" />
+              <body name="{NAME}_ServoArmHorn_25T_v2__1__1" pos="-0.01426 -0.005 0.018906" quat="1.0 0.0 0.0 0.0">
+                <joint name="{NAME}_RightGripper" type="hinge" class="{NAME}_robot" axis="-0.008422 -0.0 0.999965" damping="2.0" />
+                <inertial pos="0.0076055760539136055 1.1080169407762241e-05 6.58379981733348e-05" quat="1.0 0.0 0.0 0.0" mass="0.0030362815111990658" diaginertia="0.0 0.0 0.0" />
+                <geom name="{NAME}_ServoArmHorn_25T_v2__1__1" pos="-0.009713 -0.0713 -0.078455" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_ServoArmHorn_25T_v2__1__1.stl" class="{NAME}_body_geom" />
+                <body name="{NAME}_ServoGripperArm_copy_v4_2" pos="0.023977 -6.4e-05 0.002802" quat="1.0 0.0 0.0 0.0">
+                  <inertial pos="0.0061684829498257696 0.015355099440179432 -0.028749059082892707" quat="1.0 0.0 0.0 0.0" mass="0.10403956196769" diaginertia="0.000128 0.000176 0.000195" />
+                  <geom name="{NAME}_ServoGripperArm_copy_v4_2" pos="-0.03369 -0.071236 -0.081257" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_ServoGripperArm_copy_v4_2.stl" class="{NAME}_arm_geom" />
+                  <site name="{NAME}_right_arm_site" pos="0.052166 0.068935 -0.02625" quat="0.84189245 0 0 0.53964536" />
+                </body>
+              </body>
+            </body>
+            <body name="{NAME}_flipped-ServoGripperArm_v13_1" pos="-0.013578 0.01505 0.044837" quat="1.0 0.0 0.0 0.0">
+              <joint name="{NAME}_LeftGripper" type="hinge" class="{NAME}_robot" axis="-0.008422 -0.0 0.999965" damping="2.0" />
+              <inertial pos="-0.05217431208478426 0.02688207532080482 -0.02519428304488236" quat="1.0 0.0 0.0 0.0" mass="0.05849476782570065" diaginertia="7.1e-05 6.9e-05 0.000104" />
+              <geom name="{NAME}_flipped-ServoGripperArm_v13_1" pos="0.01764 -0.0713 -0.078699" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_flipped-ServoGripperArm_v13_1.stl" class="{NAME}_arm_geom" />
+              <site name="{NAME}_left_arm_site" pos="-0.075793 0.068804 -0.025389" quat="0.53927061 0 0 0.84213254" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="{NAME}_ElectronicSleeve_v1_1" pos="0.03877 -0.01695 0.010862" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-0.042253620871534774 -0.006490881905725443 0.03231711629022943" quat="1.0 0.0 0.0 0.0" mass="0.02979535069240258" diaginertia="2.2e-05 3.7e-05 2.4e-05" />
+        <geom name="{NAME}_ElectronicSleeve_v1_1" pos="-0.03877 0.01695 -0.010862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_ElectronicSleeve_v1_1.stl" class="{NAME}_body_geom" />
+      </body>
+      <body name="{NAME}_MainBodyLid_Vicon_v6_1" pos="-0.046402 0.047722 0.095862" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="0.04217175635976016 -0.050171881020439915 -0.0004346159862525234" quat="1.0 0.0 0.0 0.0" mass="0.05088170080497715" diaginertia="4.5e-05 3.2e-05 7.7e-05" />
+        <geom name="{NAME}_MainBodyLid_Vicon_v6_1" pos="0.046402 -0.047722 -0.095862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_MainBodyLid_Vicon_v6_1.stl" class="{NAME}_body_geom" />
+        <site name="{NAME}_site" pos="0.04217175635976016 -0.050171881020439915 0" quat="0.7071067811865475 0 0 0.7071067811865476" />
+      </body>
+      <body name="{NAME}_Ball_Transfer_Unit_Large_v1_1" pos="-0.00423 0.03735 0.011" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-2.436402664800566e-07 1.2196243021067588e-07 0.000733673317277618" quat="1.0 0.0 0.0 0.0" mass="0.009765621444554784" diaginertia="0.0 0.0 0.0" />
+        <geom name="{NAME}_Ball_Transfer_Unit_Large_v1_1" pos="0.00423 -0.03735 -0.008862" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="{NAME}_Ball_Transfer_Unit_Large_v1_1.stl" class="{NAME}_body_geom" />
+      </body>
+      <camera name="{NAME}_front_camera" mode="track" fovy="90.0" quat="4.329780281177467e-17 4.329780281177466e-17 0.7071067811865475 0.7071067811865476" pos="0.0 2.0 0.5" />
+      <camera name="{NAME}_side_camera" mode="track" fovy="90.0" quat="-0.5 -0.4999999999999999 0.5 0.5000000000000001" pos="-2.0 0.0 0.5" />
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="{NAME}_LeftWheel_ctrl" joint="{NAME}_LeftWheel" class="{NAME}_motor" />
+    <motor name="{NAME}_RightWheel_ctrl" joint="{NAME}_RightWheel" class="{NAME}_motor" />
+    <position name="{NAME}_FrontServo_ctrl" joint="{NAME}_FrontServo" kp="100" ctrlrange="-1.5708 1.5708" ctrllimited="true" />
+    <position name="{NAME}_RightGrip_ctrl" joint="{NAME}_RightGripper" kp="100" ctrlrange="-0.42 0.86" ctrllimited="true" />
+  </actuator>
+
+  <equality>
+    <joint joint1="{NAME}_LeftGripper" joint2="{NAME}_RightGripper" polycoef="0 -1" solref="0.001 1" solimp="0.95 0.95 0.001" />
+  </equality>
+
+  <contact>
+    <exclude body1="{NAME}_base_link" body2="{NAME}_LX16A_Servo_Simple_v3_1" />
+    <exclude body1="{NAME}_base_link" body2="{NAME}_LX16A_Servo_Simple_v3__1__1" />
+    <exclude body1="{NAME}_base_link" body2="{NAME}_Servo_HTS-20L_v3_1" />
+    <exclude body1="{NAME}_base_link" body2="{NAME}_ElectronicSleeve_v1_1" />
+    <exclude body1="{NAME}_base_link" body2="{NAME}_MainBodyLid_Vicon_v6_1" />
+    <exclude body1="{NAME}_base_link" body2="{NAME}_Ball_Transfer_Unit_Large_v1_1" />
+    <exclude body1="{NAME}_Servo_HTS-20L_v3_1" body2="{NAME}_ServoArmHorn_25T_v2_1" />
+    <exclude body1="{NAME}_ServoArmHorn_25T_v2_1" body2="{NAME}_GripperMount_copy_v2_1" />
+    <exclude body1="{NAME}_GripperMount_copy_v2_1" body2="{NAME}_Servo_HTS-20L_v3__1__1" />
+    <exclude body1="{NAME}_Servo_HTS-20L_v3__1__1" body2="{NAME}_ServoArmHorn_25T_v2__1__1" />
+    <exclude body1="{NAME}_ServoArmHorn_25T_v2__1__1" body2="{NAME}_ServoGripperArm_copy_v4_2" />
+    <exclude body1="{NAME}_LX16A_Servo_Simple_v3__1__1" body2="{NAME}_MetalWheel_v3_1" />
+    <exclude body1="{NAME}_LX16A_Servo_Simple_v3_1" body2="{NAME}_MetalWheel_v3__1__1" />
+    <exclude body1="{NAME}_GripperMount_copy_v2_1" body2="{NAME}_flipped-ServoGripperArm_v13_1" />
+  </contact>
+
+  <sensor>
+    <framepos name="{NAME}_base_link_site_pos" objtype="site" objname="{NAME}_site" />
+    <framequat name="{NAME}_base_link_site_quat" objtype="site" objname="{NAME}_site" />
+    <framelinvel name="{NAME}_base_link_site_linvel" objtype="site" objname="{NAME}_site" />
+    <frameangvel name="{NAME}_base_link_site_angvel" objtype="site" objname="{NAME}_site" />
+    <velocimeter name="{NAME}_base_link_site_vel" site="{NAME}_site" />
+  </sensor>
+</mujoco>

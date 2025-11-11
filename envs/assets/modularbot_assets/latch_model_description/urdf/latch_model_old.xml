@@ -1,0 +1,151 @@
+<mujoco model="latch_model">
+  <default>
+    <default class="latch_robot">
+      <default class="latch_motor">
+        <joint />
+        <motor gear="5" ctrllimited="true" ctrlrange="-1 1" />
+      </default>
+      <default class="latch_body_geom">
+        <geom material="silver_latch" condim="3" contype="8" conaffinity="61" group="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 1" friction="1 0.01 0.01" />
+      </default>
+      <default class="latch_hook_geom">
+        <geom material="silver_latch" condim="3" contype="16" conaffinity="56" group="1" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 1" friction="1 0.01 0.01" />
+      </default>
+      <default class="latch_wheel_geom">
+        <geom material="silver_latch" condim="3" contype="32" conaffinity="61" group="2" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 1" friction="1.5 0.002 0.0001" />
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="grid_tex_latch" type="2d" builtin="checker" width="512" height="512" rgb1="0.9 0.9 0.9" rgb2="0.7 0.7 0.7"/>
+    <material name="grid_mat_latch" texture="grid_tex_latch" texrepeat="20 20" texuniform="true"/>
+
+    <material name="silver_latch" rgba="0.700 0.700 0.700 1.000" />
+    <material name="default_material_latch" rgba="0.7 0.7 0.7 1" />
+    <material name="collision_material_latch" rgba="0.0 0.4 0.8 0.2" />
+    <mesh name="latch_base_link.stl" file="../meshes/base_link.stl" scale="0.001 0.001 0.001" />
+    <mesh name="LX16A_Servo_Simple_v3_2.stl" file="../meshes/LX16A_Servo_Simple_v3_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="LX16A_Servo_Simple_v3__1__2.stl" file="../meshes/LX16A_Servo_Simple_v3__1__2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ElectronicSleeve_v1_2.stl" file="../meshes/ElectronicSleeve_v1_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="MainBodyLid_Vicon_v6_2.stl" file="../meshes/MainBodyLid_Vicon_v6_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="MetalWheel_v3_2.stl" file="../meshes/MetalWheel_v3_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="MetalWheel_v3__1__2.stl" file="../meshes/MetalWheel_v3__1__2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="Ball_Transfer_Unit_v4_2.stl" file="../meshes/Ball_Transfer_Unit_v4_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="Ball_Transfer_Unit_v4__1__2.stl" file="../meshes/Ball_Transfer_Unit_v4__1__2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="LatchMount_v36_2.stl" file="../meshes/LatchMount_v36_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="LatchHookFree_2.stl" file="../meshes/LatchHookFree_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="Servo_MS62_2.stl" file="../meshes/Servo_MS62_2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="LatchHookMotor_2.stl" file="../meshes/LatchHookMotor_2.stl" scale="0.001 0.001 0.001" />
+  </asset>
+
+  <compiler angle="radian" />
+
+  <option gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <!-- Grid-textured floor plane -->
+    <geom name="latch_floor" type="plane" size="10 10 0.1" pos="0 0 0" material="grid_mat_latch"/>
+
+    <body name="latch_base_link" pos="0.00000000 0.00000000 0.00439300" quat="1 0 0 0" childclass="latch_robot">
+      <freejoint name="latch_floating_base" />
+      <geom name="latch_base_link" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="latch_base_link.stl" class="latch_body_geom" />
+      <site name="latch_weld_site_front" pos="-0.035121 0.033355 0.041857" quat="0.7071067811865475 0 0 0.7071067811865476" />
+      <site name="latch_weld_site_back" pos="-0.035121 -0.072645 0.041857" quat="0.7071067811865475 0 0 0.7071067811865476" />
+      <body name="LX16A_Servo_Simple_v3_2" pos="-0.078121 -0.009645 0.011607" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="0.017457871557031067 -0.009999513944901221 0.015509860120937677" quat="1.0 0.0 0.0 0.0" mass="0.28399883860057246" diaginertia="6e-05 7.2e-05 4e-05" />
+        <geom name="LX16A_Servo_Simple_v3_2" pos="0.078121 0.009645 -0.011607" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="LX16A_Servo_Simple_v3_2.stl" class="latch_body_geom" />
+      </body>
+      <body name="LX16A_Servo_Simple_v3__1__2" pos="0.007879 -0.029645 0.011607" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-0.017458184708268876 0.010000486055097648 0.015509860120937715" quat="1.0 0.0 0.0 0.0" mass="0.28399883860057246" diaginertia="6e-05 7.2e-05 4e-05" />
+        <geom name="LX16A_Servo_Simple_v3__1__2" pos="-0.007879 0.029645 -0.011607" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="LX16A_Servo_Simple_v3__1__2.stl" class="latch_body_geom" />
+      </body>
+      <body name="ElectronicSleeve_v1_2" pos="0.007879 -0.034145 -0.002393" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-0.04225353380691403 -0.006490514830323799 0.032317763887353204" quat="1.0 0.0 0.0 0.0" mass="0.20516973941698263" diaginertia="0.000151 0.000252 0.000168" />
+        <geom name="ElectronicSleeve_v1_2" pos="-0.007879 0.034145 0.002393" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="ElectronicSleeve_v1_2.stl" class="latch_body_geom" />
+      </body>
+      <body name="MainBodyLid_Vicon_v6_2" pos="-0.077293 0.030527 0.082607" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="0.042171843424380545 -0.05017151394503651 -0.00043396838913060953" quat="1.0 0.0 0.0 0.0" mass="0.3503696064202373" diaginertia="0.000309 0.000221 0.000529" />
+        <geom name="MainBodyLid_Vicon_v6_2" pos="0.077293 -0.030527 -0.082607" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="MainBodyLid_Vicon_v6_2.stl" class="latch_body_geom" />
+        <site name="latch_site" pos="0.042171843424380545 -0.05017151394503651 0" quat="0.7071067811865475 0 0 0.7071067811865476" />
+      </body>
+      <body name="MetalWheel_v3_2" pos="0.009879 -0.019645 0.040607" quat="1.0 0.0 0.0 0.0">
+        <joint name="LatchRightWheel" type="hinge" class="latch_motor" axis="1.0 0.0 0.0" damping="1.0"/>
+        <inertial pos="0.007024727756733738 4.860550982740963e-07 4.1870758031581357e-07" quat="1.0 0.0 0.0 0.0" mass="0.4916075314145994" diaginertia="0.000589 0.000299 0.000299" />
+        <geom name="MetalWheel_v3_2" pos="-0.009879 0.019645 -0.040607" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="MetalWheel_v3_2.stl" class="latch_body_geom" />
+        <site name="latch_right_wheel_site" pos="0.009 0.0 0.0" quat="0.7071067811865475 0 0 0.7071067811865476" />
+      </body>
+      <body name="MetalWheel_v3__1__2" pos="-0.080121 -0.019645 0.040607" quat="1.0 0.0 0.0 0.0">
+        <joint name="LatchLeftWheel" type="hinge" class="latch_motor" axis="-1.0 0.0 0.0" damping="1.0"/>
+        <inertial pos="-0.007025040907971528 4.860550980242961e-07 4.1870758035050804e-07" quat="1.0 0.0 0.0 0.0" mass="0.4916075314145994" diaginertia="0.000589 0.000299 0.000299" />
+        <geom name="MetalWheel_v3__1__2" pos="0.080121 0.019645 -0.040607" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="MetalWheel_v3__1__2.stl" class="latch_body_geom" />
+        <site name="latch_left_wheel_site" pos="-0.009 0.0 0.0" quat="0.7071067811865475 0 0 0.7071067811865476" />
+      </body>
+      <body name="Ball_Transfer_Unit_v4_2" pos="-0.035121 0.005355 -0.003393" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-1.565756190674561e-07 4.860555168637384e-07 0.0012204134182038297" quat="1.0 0.0 0.0 0.0" mass="0.009480333623456249" diaginertia="0.0 0.0 0.0" />
+        <geom name="Ball_Transfer_Unit_v4_2" pos="0.035121 -0.005355 0.004393" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Ball_Transfer_Unit_v4_2.stl" class="latch_body_geom" />
+      </body>
+      <body name="Ball_Transfer_Unit_v4__1__2" pos="-0.035121 -0.042645 -0.003393" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-1.5657561921317287e-07 4.860555171612435e-07 0.001220413418203825" quat="1.0 0.0 0.0 0.0" mass="0.009480333623456249" diaginertia="0.0 0.0 0.0" />
+        <geom name="Ball_Transfer_Unit_v4__1__2" pos="0.035121 0.042645 0.004393" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Ball_Transfer_Unit_v4__1__2.stl" class="latch_body_geom" />
+      </body>
+      <body name="LatchMount_v36_2" pos="-0.017346 0.027605 0.040058" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-0.023587455683693144 -0.009588292564468515 -0.003846647666145217" quat="1.0 0.0 0.0 0.0" mass="0.13745649221738906" diaginertia="3.9e-05 6e-05 4.8e-05" />
+        <geom name="LatchMount_v36_2" pos="0.017346 -0.027605 -0.040058" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="LatchMount_v36_2.stl" class="latch_body_geom" />
+        <body name="LatchHookFree_2" pos="-0.027075 -0.0143 0.0195" quat="1.0 0.0 0.0 0.0">
+          <joint name="LatchLeftHook" type="hinge" class="latch_motor" axis="0.0 0.0 -1.0" damping="2.0"/>
+          <inertial pos="-0.00882087832210205 0.007369720816320709 -0.027392300044761925" quat="1.0 0.0 0.0 0.0" mass="0.08117654691378676" diaginertia="6.2e-05 6e-05 1.6e-05" />
+          <geom name="LatchHookFree_2" pos="0.044421 -0.013305 -0.059558" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="LatchHookFree_2.stl" class="latch_hook_geom" />
+        </body>
+      </body>
+      <body name="Servo_MS62_2" pos="-0.009871 0.018305 0.040058" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="-0.02390019635407993 -0.00499951394617227 -0.006432562672029962" quat="1.0 0.0 0.0 0.0" mass="0.25922773525770704" diaginertia="4.3e-05 7.2e-05 4.6e-05" />
+        <geom name="Servo_MS62_2" pos="0.009871 -0.018305 -0.040058" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Servo_MS62_2.stl" class="latch_body_geom" />
+        <body name="LatchHookMotor_2" pos="-0.0141 -0.005 0.019025" quat="1.0 0.0 0.0 0.0">
+          <joint name="LatchRightHook" type="hinge" class="latch_motor" axis="0.0 0.0 -1.0" damping="2.0"/>
+          <inertial pos="0.008984738132172492 0.007506381516633423 -0.02753679645269911" quat="1.0 0.0 0.0 0.0" mass="0.08096634824458357" diaginertia="6.2e-05 6e-05 1.6e-05" />
+          <geom name="LatchHookMotor_2" pos="0.023971 -0.013305 -0.059083" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="LatchHookMotor_2.stl" class="latch_hook_geom" />
+        </body>
+      </body>
+      <camera name="latch_front_camera" mode="track" fovy="90.0" quat="4.329780281177467e-17 4.329780281177466e-17 0.7071067811865475 0.7071067811865476" pos="0.0 2.0 0.5" />
+      <camera name="latch_side_camera" mode="track" fovy="90.0" quat="-0.5 -0.4999999999999999 0.5 0.5000000000000001" pos="-2.0 0.0 0.5" />
+    </body>
+    <body name="target_flag" pos="0 0 0.1">
+      <geom name="target_flag_geom" type="cylinder" size="0.03 0.03 0.1" rgba="1 0 0 1" contype="0" conaffinity="0" class="latch_body_geom"/>
+      <joint name="target_flag_joint" type="free"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="LatchRightWheel_ctrl" joint="LatchRightWheel" class="latch_motor" />
+    <motor name="LatchLeftWheel_ctrl" joint="LatchLeftWheel" class="latch_motor" />
+    <position name="LatchRightHook_ctrl" joint="LatchRightHook" kp="100" ctrlrange="-0.15 1.0" ctrllimited="true"/>
+  </actuator>
+
+  <equality>
+    <joint joint1="LatchLeftHook" joint2="LatchRightHook" polycoef="0 -1" solref="0.001 0.1" solimp="0.95 0.95 0.001" />
+  </equality>
+
+  <contact>
+    <exclude body1="latch_base_link" body2="LX16A_Servo_Simple_v3_2" />
+    <exclude body1="latch_base_link" body2="LX16A_Servo_Simple_v3__1__2" />
+    <exclude body1="latch_base_link" body2="ElectronicSleeve_v1_2" />
+    <exclude body1="latch_base_link" body2="MainBodyLid_Vicon_v6_2" />
+    <exclude body1="latch_base_link" body2="MetalWheel_v3_2" />
+    <exclude body1="latch_base_link" body2="MetalWheel_v3__1__2" />
+    <exclude body1="latch_base_link" body2="Ball_Transfer_Unit_v4_2" />
+    <exclude body1="latch_base_link" body2="Ball_Transfer_Unit_v4__1__2" />
+    <exclude body1="latch_base_link" body2="LatchMount_v36_2" />
+    <exclude body1="LatchMount_v36_2" body2="LatchHookFree_2" />
+    <exclude body1="latch_base_link" body2="Servo_MS62_2" />
+    <exclude body1="Servo_MS62_2" body2="LatchHookMotor_2" />
+  </contact>
+
+  <sensor>
+    <framepos name="latch_base_link_site_pos" objtype="site" objname="latch_site" />
+    <framequat name="latch_base_link_site_quat" objtype="site" objname="latch_site" />
+    <framelinvel name="latch_base_link_site_linvel" objtype="site" objname="latch_site" />
+    <frameangvel name="latch_base_link_site_angvel" objtype="site" objname="latch_site" />
+    <velocimeter name="latch_base_link_site_vel" site="latch_site" />
+  </sensor>
+</mujoco>

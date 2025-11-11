@@ -1,0 +1,11 @@
+
+<mujoco model="scale_test">
+  <asset>
+    <mesh name="box" file="../meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <body name="body1" pos="0 0 0">
+      <geom type="mesh" mesh="box"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,19 @@
+defaults:
+  - algorithm: pets 
+  - dynamics_model: symbolic_regression # gaussian_mlp_ensemble
+  - overrides: pets_mushr
+  - controller: mppi
+  - env_params: mushr
+  - _self_
+
+seed: 1
+device: "cuda"
+log_frequency_agent: 1000
+save_video: false
+debug_mode: false
+
+root_dir: "real_exp_results/real_offset_0.1/"
+model_path: ""
+hydra:
+  run:
+    dir: ${root_dir}/${overrides.reference_type}/seed=${seed}
